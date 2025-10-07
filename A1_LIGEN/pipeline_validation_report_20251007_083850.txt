@@ -1,0 +1,36 @@
+DATA PIPELINE VALIDATION REPORT
+==================================================
+Generated: 2025-10-07 08:38:50
+Project Path: /app
+
+VALIDATION METHODOLOGY:
+------------------------------
+Core Philosophy: Read downstream tables to validate upstream logic
+
+1. Bronze Layer Validation:
+   - Row count consistency (N_CSV = N_Bronze)
+   - Schema preservation (date fields as strings)
+
+2. Silver Layer Validation:
+   - Numeric cleaning (remove underscore characters)
+   - Time feature transformation (text to numeric)
+   - Sensitive information removal (SSN field)
+
+3. Gold Layer Validation:
+   - Label store validation (MOB=6 observation)
+   - Feature store validation (MOB=0 baseline)
+   - Time leakage prevention (Point-in-Time Join)
+
+VALIDATION SUMMARY:
+------------------------------
+Overall Status: FAIL
+Total Issues: 1
+Bronze Issues: 1
+Silver Issues: 0
+Gold Issues: 0
+
+DETAILED ISSUES:
+------------------------------
+Bronze Layer:
+  1. WARNING: bronze_financials - Delay_from_due_date type is int32, unexpected conversion may have occurred
+
